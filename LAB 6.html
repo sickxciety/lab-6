@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа №6</title>
+    <style>
+        /* Базовые стили */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            transition: 0.3s;
+        }
+
+        /* Темная тема */
+        body.dark-theme {
+            background-color: #222;
+            color: white;
+        }
+
+        /* Класс для подсветки (задание 5) */
+        .highlight {
+            background-color: yellow;
+            color: black;
+            padding: 5px;
+        }
+
+        /* Класс для скрытия (альтернативный способ) */
+        .hidden {
+            display: none;
+        }
+
+        .container {
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        button {
+            margin: 5px;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        .buttons {
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="title">Заголовок страницы</h1>
+        
+        <p id="text">Это обычный текст на странице. Его можно менять, скрывать и красить.</p>
+        
+        <div id="content">
+            <p>Дополнительный текст внутри блока.</p>
+        </div>
+
+        <div class="buttons">
+            <!-- Кнопки для управления -->
+            <button onclick="changeTitle()">Изменить заголовок</button>
+            <button onclick="changeColor()">Изменить цвет текста</button>
+            <button onclick="hideText()">Скрыть текст</button>
+            <button onclick="showText()">Показать текст</button>
+            <button onclick="addClass()">Добавить класс</button>
+            <button onclick="removeClass()">Удалить класс</button>
+            <button onclick="toggleTheme()">Сменить тему</button>
+        </div>
+
+        <p id="status">Статус: ожидание действий</p>
+    </div>
+
+    <script>
+        // Получаем элементы (задание 1 - элементы уже есть на странице)
+        let title = document.getElementById('title');
+        let text = document.getElementById('text');
+        let content = document.getElementById('content');
+        let status = document.getElementById('status');
+
+        // Задание 2: Изменить текст заголовка
+        function changeTitle() {
+            title.textContent = 'Новый заголовок (изменен JavaScript)';
+            status.textContent = 'Заголовок изменен';
+        }
+
+        // Задание 3: Изменить цвет абзаца
+        function changeColor() {
+            text.style.color = 'blue';
+            text.style.fontWeight = 'bold';
+            status.textContent = 'Цвет текста изменен на синий';
+        }
+
+        // Задание 4: Скрыть текст (через style.display)
+        function hideText() {
+            text.style.display = 'none';
+            status.textContent = 'Текст скрыт';
+        }
+
+        // Задание 4: Показать текст
+        function showText() {
+            text.style.display = 'block';
+            status.textContent = 'Текст показан';
+        }
+
+        // Задание 5: Добавить класс
+        function addClass() {
+            text.classList.add('highlight');
+            status.textContent = 'Класс highlight добавлен';
+        }
+
+        // Задание 5: Удалить класс
+        function removeClass() {
+            text.classList.remove('highlight');
+            status.textContent = 'Класс highlight удален';
+        }
+
+        // Задание 6: Переключатель темы (светлая/темная)
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+            
+            if (document.body.classList.contains('dark-theme')) {
+                status.textContent = 'Темная тема включена';
+            } else {
+                status.textContent = 'Светлая тема включена';
+            }
+        }
+
+        // Дополнительно: показываем использование разных методов поиска
+        console.log('Поиск через querySelector:', document.querySelector('h1'));
+        console.log('Поиск через getElementById:', document.getElementById('title'));
+        console.log('Поиск всех кнопок:', document.querySelectorAll('button'));
+    </script>
+</body>
+</html>
